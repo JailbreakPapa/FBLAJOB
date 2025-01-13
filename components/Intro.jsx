@@ -55,7 +55,7 @@ export default function Intro() {
             Helping Students Find<span className="text-indigo-600"> Their Dream Jobs.</span>
           </h1>
           <p className="mb-20 text-xs text-gray-400 md:text-lg sm:text-sm">
-            Connect with over 100 of company's Around the School!
+            Connect with over 100 of company&apos;s Around the School!
           </p>
           <div className="flex flex-col items-center justify-center w-full py-4 mb-6 bg-white md:px-4 sm:flex-row">
             <BiSearchAlt className="hidden mx-2 text-2xl text-indigo-600 sm:flex" />
