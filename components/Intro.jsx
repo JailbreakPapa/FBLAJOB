@@ -5,7 +5,8 @@ import { BsFillBookmarkFill } from 'react-icons/bs';
 import { useSelector } from 'react-redux';
 import JobsCard from './JobsCard';
 import Card from '@/components/cookies';
-
+import ChatPopup
+ from './chat/ursa-chatbox';
 export default function Intro() {
   const [search, setSearch] = useState('');
   const jobData = useSelector(state => state.Job.JobData);
@@ -38,6 +39,7 @@ export default function Intro() {
   return (
     <>
       <Card />
+      <ChatPopup />
       {/* Image for smaller screens */}
       <div className="flex items-center justify-center w-full p-4 sm:hidden">
         <Image
