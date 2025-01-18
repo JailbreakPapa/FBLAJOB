@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 import JobsCard from './JobsCard';
 import Card from '@/components/cookies';
 import ChatPopup
- from './chat/ursa-chatbox';
+  from './chat/ursa-chatbox';
 export default function Intro() {
   const [search, setSearch] = useState('');
   const jobData = useSelector(state => state.Job.JobData);
@@ -43,8 +43,8 @@ export default function Intro() {
       {/* Image for smaller screens */}
       <div className="flex items-center justify-center w-full p-4 sm:hidden">
         <Image
-          width={250}
-          height={250}
+          width={500}
+          height={400}
           src="/bear_ness_hero.png"
           alt="Bear Ness Logo"
           className="rounded-md"
@@ -91,7 +91,7 @@ export default function Intro() {
         <div className="relative flex-col items-center justify-center hidden w-3/6 h-full p-20 my-2 bg-gray-200 lg:flex">
           <div className="relative group">
             <Image
-              width={400}
+              width={700}
               height={500}
               src="/bear_ness_hero.png"
               alt="Bear Ness Logo"
@@ -124,7 +124,11 @@ export default function Intro() {
           </div>
         )}
       </div>
-
+      <div className="flex flex-col items-center justify-center px-4 my-2 lg:w-3/6 sm:p-2 md:items-start md:justify-start md:p-20">
+          <h1 className="mb-4 text-2xl font-extrabold text-black md:text-6xl sm:text-2xl">
+            Cub for now, Bear for life.
+          </h1>
+        </div>
       {doneSearch && (
         <div className="flex flex-wrap items-center justify-center w-full px-2 py-2">
           {Array.isArray(filterJobs) && filterJobs.length > 0 ? (
