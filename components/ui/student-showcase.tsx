@@ -11,7 +11,7 @@ export default function StudentDemo() {
                     <BlurFade key={student.id} delay={0.45 + idx * 0.05} inView>
                         <div className="p-4 mb-4 overflow-hidden bg-white rounded-lg shadow-lg">
                             <img
-                                className="object-cover w-full h-40 mb-4 rounded-md"
+                                className="object-contain w-full h-40 mb-4 rounded-md snap-center"
                                 src={student.image || 'https://via.placeholder.com/150'}
                                 alt={`Image of ${student.label}`}
                             />

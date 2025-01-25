@@ -16,6 +16,12 @@ export default function SiteFooter() {
           </div>
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
+              <h3 className="mb-4 text-lg font-bold text-gray-800 dark:text-gray-100">Sources & Attributions</h3>
+              <ul className="space-y-2">
+                <li><a href="https://drive.google.com/file/d/1C7ZGiI8fOG_UMorAS9EKDo_sGC2Zzaun/view?usp=drive_link" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Sources</a></li>
+                </ul>
+            </div>
+            <div>
               <h3 className="mb-4 text-lg font-bold text-gray-800 dark:text-gray-100">Team</h3>
               <ul className="space-y-2">
                 <li><a href="mailto:mike.amanfo12@gmail.com?subject=Bear Essentials - General Contact" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Mikael K. Aboagye</a></li>
