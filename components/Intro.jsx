@@ -7,6 +7,7 @@ import JobsCard from './JobsCard';
 import Card from '@/components/cookies';
 import ChatPopup
   from './chat/ursa-chatbox';
+  import StudentDemo from '@/components/ui/student-showcase';
 export default function Intro() {
   const [search, setSearch] = useState('');
   const jobData = useSelector(state => state.Job.JobData);
@@ -124,6 +125,7 @@ export default function Intro() {
           </div>
         )}
       </div>
+      <StudentDemo />
       <div className="flex flex-col items-center justify-center px-4 my-2 lg:w-3/6 sm:p-2 md:items-start md:justify-start md:p-20">
           <h1 className="mb-4 text-2xl font-extrabold text-black md:text-6xl sm:text-2xl">
             Cub for now, Bear for life.
