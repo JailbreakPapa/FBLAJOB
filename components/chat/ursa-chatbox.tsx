@@ -31,8 +31,10 @@ const ChatToggleBtn = styled.button`
   }
 
   img {
-    width: 60%;
-    height: 60%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image is cropped properly */
+    border-radius: 50%; /* Makes the image circular */
   }
 `;
 
@@ -48,7 +50,7 @@ const ChatPopupWrapper = styled(motion.div)`
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  z-index: 9999; /* Ensures the popup remains on top */
+  z-index: 9999;
 
   @media (max-width: 480px) {
     right: 10px;
@@ -98,20 +100,7 @@ const ChatInputWrapper = styled.div`
   padding: 16px;
   border-top: 1px solid #f0f0f0;
 
-  input {
-    flex: 1;
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-
-    &:focus {
-      border-color: #007bff;
-    }
-  }
-
-  button {
+  a {
     background-color: #007bff;
     color: #fff;
     border: none;
@@ -120,6 +109,7 @@ const ChatInputWrapper = styled.div`
     border-radius: 8px;
     font-size: 14px;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
 
     &:hover {
@@ -130,19 +120,9 @@ const ChatInputWrapper = styled.div`
 
 export default function ChatPopup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState("");
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
-  };
-
-  const handleMessageSubmit = (e) => {
-    if (e.key === "Enter" || e.type === "click") {
-      if (message.trim() !== "") {
-        console.log("Message submitted:", message); // Replace with actual message handling logic
-        setMessage("");
-      }
-    }
   };
 
   const popupVariants = {
@@ -156,7 +136,7 @@ export default function ChatPopup() {
       {!isOpen && (
         <ChatToggleBtn onClick={toggleChat} aria-label="Open chat">
           <img
-            src="/URSA_LOGO.png"
+            src="/im_URSA.png"
             alt="chat"
             onError={(e) => (e.target.style.display = "none")}
           />
