@@ -18,11 +18,8 @@ export default function SiteFooter() {
             <div>
               <h3 className="mb-4 text-lg font-bold text-gray-800 dark:text-gray-100">Team</h3>
               <ul className="space-y-2">
-                <li><a href="/about" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">About Us</a></li>
-                <li><a href="/careers" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Careers</a></li>
-                <li><a href="/blog" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Blog</a></li>
-                <li><a href="/press" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Press</a></li>
-                <li><a href="/partners" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Partners</a></li>
+                <li><a href="mailto:mike.amanfo12@gmail.com?subject=Bear Essentials - General Contact" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Mikael K. Aboagye</a></li>
+                <li><a href="mailto:rhettbdavidson@icloud.com?subject=Bear Essentials - General Contact" className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400">Rhett Davidson</a></li>
               </ul>
             </div>
             <div>
@@ -37,9 +34,9 @@ export default function SiteFooter() {
             <div>
               <h3 className="mb-4 text-lg font-bold text-gray-800 dark:text-gray-100">Social</h3>
               <ul className="space-y-2">
-                <li><a href="https://twitter.com" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Twitter size={20} className="mr-2" /> Twitter</a></li>
-                <li><a href="https://instagram.com" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Instagram size={20} className="mr-2" /> Instagram</a></li>
-                <li><a href="https://youtube.com" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Youtube size={20} className="mr-2" /> Youtube</a></li>
+                <li><a href="https://x.com/GABearNecess" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Twitter size={20} className="mr-2" /> Twitter</a></li>
+                <li><a href="https://www.instagram.com/bear_necessities_ga?igsh=Y2NsNm90ajViZWFw&utm_source=qr" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Instagram size={20} className="mr-2" /> Instagram</a></li>
+                <li><a href="https://www.youtube.com/@BearEssential-FBLA" className="flex items-center text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"><Youtube size={20} className="mr-2" /> Youtube</a></li>
               </ul>
             </div>
           </div>
