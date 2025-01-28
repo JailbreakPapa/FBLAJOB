@@ -2,32 +2,32 @@
 
 ## Legal
 
-Copyright (C) 2024-present WD Studios L.L.C, Mikael K. Aboagye, and its Subsidiaries. All Rights Reserved.
+Copyright (C) 2025-present Mikael K. Aboagye. All Rights Reserved.
 
+## 🛠 Tools
 
-
-## Tech
-- Nextjs
-- tailwind css
-- Redux toolkit
-- joi validation
-- mongoDB
-- SWR hooks for fetching API 
+Next JS , 
+Tailwind css ,
+Redux toolkit (for state management),
+MongoDB, 
+Llama 3.1,
+Vercel AI,
+joi validation
+mongoDB
+SWR hooks for fetching API 
 
 ## Environment Variables
 
 To run this project, Locally, use the provided .env, and type: "next install --force && next run dev" in CMD.
 
-`DB_URI` = Your mongoDB URL
+`DB_URI` = Your MDB URL
 
-`JWT_SECREAT` = Your custom JWT_SECREAT key
+`JWT_SECREAT` = Your custom JWT_SECRET key
 
 `NEXT_PUBLIC_API_BASE_URL` =  Base URL for localhost  => http://localhost:3000
 
 
 ## Installation
-
-Install my-project with npm
 
 ```bash
   npm install
@@ -39,14 +39,7 @@ Install my-project with npm
     
 
 
-## 🛠 Tools
 
-Next JS , 
-Tailwind css ,
-Redux toolkit (for state management),
-MongoDB, 
-Llama 3.1,
-Vercel AI,
 
 
 

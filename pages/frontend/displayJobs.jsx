@@ -59,9 +59,6 @@ export default function DisplayJobs() {
     const res = await get_my_applied_job(id);
     const get_bookmarks = await get_book_mark_job(id);
     if (res.success || get_bookmarks.success) {
-      dispatch(setAppliedJob(res?.data));
-      dispatch(setBookMark(get_bookmarks?.data));
-      setLoading(false);
     } else {
       router.push('/auth/login');
     }
