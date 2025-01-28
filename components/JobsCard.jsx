@@ -4,44 +4,81 @@ import { BsDot } from 'react-icons/bs'
 import { AiOutlineArrowRight } from 'react-icons/ai'
 import { useRouter } from 'next/router'
 
-export default function JobsCard({job , posted}) {
+// Fallback avatar image (create this or use a different default)
+import FallbackAvatar from '@/public/avatar_fall.png'
+
+export default function JobsCard({ job, posted }) {
     const router = useRouter();
+    
+    // Handle avatar source
+    const avatarSrc = job?.user?.avatar 
+        ? job.user.avatar 
+        : "https://xsgames.co/randomusers/avatar.php?g=male"
+
     return (
-        <div key={job._id} className='w-full cursor-pointer  transition-all duration-1000  md:w-5/12 m-4 border hover:shadow-xl rounded px-4 md:flex md:flex-wrap'>
-            <div className='mb-4 flex  items-center justify-center py-2 '>
-                <Image width={70} height={70} className="flex rounded-full " src={"https://xsgames.co/randomusers/avatar.php?g=male"} alt="no image" />
-                <div className='flex flex-col mx-2 px-2'>
-                    <h1 className='text-xl md:text-2xl font-semibold'>{job?.user.name}</h1>
-                    <p className='text-xs sm:text-sm md:text-base text-gray-800'>{job?.company}</p>
+        <div className="flex flex-col justify-between h-full p-6 transition-all duration-300 bg-white border rounded-lg hover:shadow-xl hover:border-indigo-100">
+            {/* Header Section */}
+            <div className="flex items-center gap-4 mb-6">
+                <div className="relative flex-shrink-0 w-16 h-16">
+                    <Image 
+                        src={avatarSrc}
+                        alt={`${job?.user?.name || 'User'} avatar`}
+                        fill
+                        className="object-cover rounded-full"
+                        onError={(e) => {
+                            e.target.src = FallbackAvatar.src
+                        }}
+                        placeholder="blur"
+                        blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkqAcAAIUAgUW0RjgAAAAASUVORK5CYII="
+                    />
+                </div>
+                <div>
+                    <h1 className="text-xl font-semibold text-gray-900">
+                        {job?.user?.name || 'Anonymous User'}
+                    </h1>
+                    <p className="mt-1 text-sm text-gray-600">
+                        {job?.company || 'Unknown Company'}
+                    </p>
                 </div>
             </div>
-            <div className='mb-4 flex   items-start justify-center py-2 flex-col'>
-                <div className='flex  px-2 py-2 items-center justify-center '>
-                    <BsDot className='text-4xl font-extrabold text-indigo-600' />
-                    <h1 className='text-lg text-gray-900'>Salary :</h1>
-                    <p className='text-base  font-semibold'>{job?.salary}$ / month</p>
+
+            {/* Details Section */}
+            <div className="mb-6 space-y-4">
+                <div className="flex items-center text-gray-700">
+                    <BsDot className="flex-shrink-0 w-6 h-6 text-indigo-600" />
+                    <span className="text-sm font-medium">Salary:</span>
+                    <span className="ml-2 font-semibold text-gray-900">
+                        ${job?.salary}/month
+                    </span>
                 </div>
-                <div className='flex px-2 py-2 items-center  justify-center'>
-                    <BsDot className='text-4xl font-extrabold text-indigo-600' />
-                    <h1 className='text-lg text-gray-900'>Deadline :</h1>
-                    <p className='text-base  font-semibold'>{new Date(`${job?.job_deadline}`).toLocaleDateString('en-GB')}</p>
+                
+                <div className="flex items-center text-gray-700">
+                    <BsDot className="flex-shrink-0 w-6 h-6 text-indigo-600" />
+                    <span className="text-sm font-medium">Deadline:</span>
+                    <span className="ml-2 font-semibold text-gray-900">
+                        {new Date(`${job?.job_deadline}`).toLocaleDateString('en-US')}
+                    </span>
                 </div>
             </div>
-            <div className='mb-4 flex flex-col md:flex-wrap md:flex-row w-full justify-between  items-center '>
 
-                <div className='mb-4 flex  items-start justify-center py-2 flex-col'>
-                    <div className='flex px-6 rounded-2xl py-1 items-center justify-center bg-indigo-200 text-indigo-900  '>
-                        <p>{job?.title} </p>
-                    </div>
+            {/* Footer Section */}
+            <div className="flex flex-col items-start justify-between gap-4 pt-4 border-t sm:flex-row sm:items-center">
+                <div className="inline-flex items-center px-3 py-1 text-sm font-medium text-indigo-800 bg-indigo-100 rounded-full">
+                    {job?.title}
                 </div>
-                {
-                    posted ? (
-                        <button onClick={() => router.push(`/frontend/detailPostedJob/${job?._id}`)} className='my-2 py-2 px-4  border border-indigo-600   rounded flex items-center justify-center transition-all duration-700 hover:bg-indigo-600 hover:text-white text-indigo-600 font-semibold'>View Applications <AiOutlineArrowRight className='mx-2 text-xl' /></button>
-                    ) : (
-
-                        <button onClick={() => router.push(`/frontend/jobDetails/${job?._id}`)} className='my-2 py-2 px-4  border border-indigo-600   rounded flex items-center justify-center transition-all duration-700 hover:bg-indigo-600 hover:text-white text-indigo-600 font-semibold'>View Detail <AiOutlineArrowRight className='mx-2 text-xl' /></button>
-                    )
-                }
+                
+                <button
+                    onClick={() => router.push(
+                        posted 
+                            ? `/frontend/detailPostedJob/${job?._id}`
+                            : `/frontend/jobDetails/${job?._id}`
+                    )}
+                    className="flex items-center justify-center w-full gap-2 px-4 py-2 text-sm font-semibold text-indigo-600 transition-colors duration-200 border border-indigo-600 rounded-md sm:w-auto hover:text-white hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    aria-label={posted ? "View applications" : "View job details"}
+                >
+                    {posted ? "View Applications" : "View Details"}
+                    <AiOutlineArrowRight className="w-4 h-4" />
+                </button>
             </div>
         </div>
     )

@@ -26,4 +26,14 @@ export const student_mdls: Array<Model> = [
         label: 'Atlanta History Center',
         image: './student_ga.png',
     },
+    {
+        id: '5',
+        label: 'Raphael Warnock Office Atlanta Internship',
+        image: './warnock-student.png',
+    },
+    {
+        id: '6',
+        label: 'McDonalds',
+        image: './mdcs.png',
+    },
 ];

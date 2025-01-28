@@ -1,147 +1,230 @@
-import React, { useState } from 'react';
-import { BiSearchAlt } from 'react-icons/bi';
-import Image from 'next/image';
-import { BsFillBookmarkFill } from 'react-icons/bs';
-import { useSelector } from 'react-redux';
-import JobsCard from './JobsCard';
-import Card from '@/components/cookies';
-import ChatPopup
-  from './chat/ursa-chatbox';
-  import StudentDemo from '@/components/ui/student-showcase';
-export default function Intro() {
-  const [search, setSearch] = useState('');
-  const jobData = useSelector(state => state.Job.JobData);
-  const [filterJobs, setFilteredJobs] = useState([]);
-  const [doneSearch, setDoneSearch] = useState(false);
+import { motion, AnimatePresence } from 'framer-motion'
+import { BiSearchAlt } from 'react-icons/bi'
+import Image from 'next/image'
+import { BsFillBookmarkFill } from 'react-icons/bs'
+import { useSelector } from 'react-redux'
+import JobsCard from './JobsCard'
+import React, { useEffect, useState } from 'react';
+import Card from '@/components/cookies'
+import ChatPopup from './chat/ursa-chatbox'
+import StudentDemo from '@/components/ui/student-showcase'
 
-  const [showVideo, setShowVideo] = useState(false);
-  const [blurBackground, setBlurBackground] = useState(false);
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3
+    }
+  }
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 }
+}
+
+const hoverVariants = {
+  hover: { scale: 1.02, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' },
+  tap: { scale: 0.98 }
+}
+
+export default function Intro() {
+  const [search, setSearch] = useState('')
+  const jobData = useSelector(state => state.Job.JobData)
+  const [filterJobs, setFilteredJobs] = useState([])
+  const [doneSearch, setDoneSearch] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
 
   const handleSearch = (e) => {
-    e.preventDefault();
-    const filteredJobs = jobData?.filter((job) => {
-      let x = job?.job_category;
-      return x?.toUpperCase() === search?.toUpperCase().trim();
-    });
-    setFilteredJobs(filteredJobs);
-    setDoneSearch(true);
-  };
-
-  const handleLogoClick = () => {
-    setShowVideo(true);
-    setBlurBackground(true);
-  };
-
-  const closeVideo = () => {
-    setShowVideo(false);
-    setBlurBackground(false);
-  };
+    e.preventDefault()
+    const filteredJobs = jobData?.filter((job) =>
+      job?.job_category?.toUpperCase() === search?.toUpperCase().trim()
+    )
+    setFilteredJobs(filteredJobs)
+    setDoneSearch(true)
+  }
 
   return (
     <>
       <Card />
       <ChatPopup />
-      {/* Image for smaller screens */}
-      <div className="flex items-center justify-center w-full p-4 sm:hidden">
-        <Image
-          width={500}
-          height={400}
-          src="/bear_ness_hero.png"
-          alt="Bear Ness Logo"
-          className="rounded-md"
-        />
-      </div>
 
-      <div className={`flex flex-wrap items-center justify-center w-full h-full py-24 lg:justify-start ${blurBackground ? 'backdrop-blur-sm' : ''}`}>
-        <div className="flex flex-col items-center justify-center w-full h-full px-4 my-2 lg:w-3/6 sm:p-2 md:items-start md:justify-start md:p-20">
-          <h1 className="mb-4 text-2xl font-extrabold text-black md:text-6xl sm:text-2xl">
-            Helping Students Find<span className="text-indigo-600"> Their Dream Jobs.</span>
-          </h1>
-          <p className="mb-20 text-xs text-gray-400 md:text-lg sm:text-sm">
-            Connect with over 100 of company&apos;s Around the School!
-          </p>
-          <div className="flex flex-col items-center justify-center w-full py-4 mb-6 bg-white md:px-4 sm:flex-row">
-            <BiSearchAlt className="hidden mx-2 text-2xl text-indigo-600 sm:flex" />
-            <input
-              onChange={(e) => setSearch(e.target.value)}
-              type="text"
-              placeholder="Search Jobs with Job categories like marketing ..."
-              className="w-3/4 h-full px-2 py-3 text-base bg-gray-200 outline-none xs:w-full"
-            />
-            <button
-              onClick={handleSearch}
-              className="px-3 py-2 mx-4 my-2 text-base font-semibold tracking-widest text-white uppercase transition-all duration-700 bg-indigo-600 border border-indigo-600 rounded sm:my-0 hover:bg-transparent hover:text-indigo-600"
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+        className="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50"
+      >
+        {/* Hero Section */}
+        <div className="flex flex-col items-center justify-center w-full px-4 py-24 lg:flex-row">
+          <motion.div
+            variants={containerVariants}
+            className="flex flex-col w-full px-4 space-y-8 lg:w-1/2 md:px-20"
+          >
+            <motion.h1
+              variants={itemVariants}
+              className="text-4xl font-bold leading-tight text-transparent md:text-6xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text"
             >
-              Search
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center justify-start w-full px-2 py-2">
-            <div className="flex items-center justify-center">
-              <BsFillBookmarkFill className="mx-2 text-xl text-indigo-600" />
-              <h1 className="text-lg font-semibold">Suggestions :</h1>
-            </div>
-            <div className="flex flex-wrap items-center justify-center px-4">
-              <p className="px-2 text-gray-600">Software</p>
-              <p className="px-2 text-gray-600">Marketing</p>
-              <p className="px-2 text-gray-600">UI/UX Design</p>
-            </div>
-          </div>
-        </div>
+              Helping Students Find<br />
+              <span className="text-black">Their Dream Jobs</span>
+            </motion.h1>
 
-        {/* Image for larger screens */}
-        <div className="relative flex-col items-center justify-center hidden w-3/6 h-full p-20 my-2 bg-gray-200 lg:flex">
-          <div className="relative group">
-            <Image
-              width={700}
-              height={500}
-              src="/bear_ness_hero.png"
-              alt="Bear Ness Logo"
-              className="cursor-pointer"
-              onClick={handleLogoClick}
-            />
-            <div className="absolute p-2 text-xs text-white transition-opacity duration-300 transform -translate-x-1/2 bg-black rounded opacity-0 left-1/2 bottom-16 group-hover:opacity-100">
-              See where you could go!
-            </div>
-          </div>
-        </div>
+            <motion.p variants={itemVariants} className="text-lg text-gray-600">
+              Connect with 100+ companies around the school
+            </motion.p>
 
-        {showVideo && (
-          <div className="absolute bottom-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-75">
-            <div className="relative w-11/12 max-w-4xl p-4 bg-white shadow-lg rounded-3xl">
-              <button
-                className="absolute px-3 py-1 text-white bg-black rounded-full top-4 right-4"
-                onClick={closeVideo}
+            <motion.form
+              variants={itemVariants}
+              onSubmit={handleSearch}
+              className="flex w-full gap-4 p-2 bg-white shadow-lg rounded-xl"
+            >
+              <div className="flex items-center flex-1 px-4 bg-gray-100 rounded-lg">
+                <BiSearchAlt className="mr-2 text-xl text-indigo-600" />
+                <input
+                  onChange={(e) => setSearch(e.target.value)}
+                  type="text"
+                  placeholder="Search jobs by category..."
+                  className="w-full py-3 placeholder-gray-400 bg-transparent outline-none"
+                />
+              </div>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-6 py-3 font-semibold text-white bg-indigo-600 rounded-lg whitespace-nowrap"
               >
-                Close
-              </button>
-              <iframe
-                src="https://www.youtube.com/embed/pg0iNuiIzfA?autoplay=1"
-                title="Hero Video"
-                className="w-full h-[calc(100vh-200px)] rounded-2xl"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
+                Search
+              </motion.button>
+            </motion.form>
+
+            <motion.div variants={itemVariants} className="flex items-center gap-4">
+              <BsFillBookmarkFill className="text-xl text-indigo-600" />
+              <div className="flex flex-wrap gap-3">
+                {['Software', 'Marketing', 'UI/UX Design'].map((tag) => (
+                  <motion.span
+                    key={tag}
+                    whileHover={{ scale: 1.05 }}
+                    className="px-3 py-1 text-sm text-indigo-600 bg-indigo-100 rounded-full cursor-pointer"
+                  >
+                    {tag}
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Image Section */}
+          <motion.div
+            variants={itemVariants}
+            className="relative w-full lg:w-1/2 h-[500px] flex items-center justify-center"
+          >
+            <motion.div
+              whileHover="hover"
+              whileTap="tap"
+              variants={hoverVariants}
+              className="relative w-full h-full max-w-2xl cursor-pointer"
+              onClick={() => setShowVideo(true)}
+            >
+              <Image
+                fill
+                src="/bear_ness_hero.png"
+                alt="Career Path"
+                className="object-contain"
               />
-            </div>
-          </div>
-        )}
-      </div>
-      <StudentDemo />
-      <div className="flex flex-col items-center justify-center px-4 my-2 lg:w-3/6 sm:p-2 md:items-start md:justify-start md:p-20">
-          <h1 className="mb-4 text-2xl font-extrabold text-black md:text-6xl sm:text-2xl">
-            Cub for now, Bear for life.
-          </h1>
+              <div className="absolute inset-0 flex items-center justify-center transition-opacity opacity-0 hover:opacity-100">
+                <div className="p-4 rounded-full bg-black/50">
+                  <span className="text-white">▶ Play Video</span>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
-      {doneSearch && (
-        <div className="flex flex-wrap items-center justify-center w-full px-2 py-2">
-          {Array.isArray(filterJobs) && filterJobs.length > 0 ? (
-            filterJobs.map((job) => <JobsCard job={job} key={job?._id} />)
-          ) : (
-            <p className="text-sm font-semibold text-center text-red-500">
-              Sorry, No Jobs are available right now.
-            </p>
+
+        {/* Video Modal */}
+        <AnimatePresence>
+          {showVideo && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm"
+              onClick={() => setShowVideo(false)}
+            >
+              <motion.div
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.8 }}
+                className="relative w-full max-w-4xl overflow-hidden rounded-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  className="absolute z-10 p-2 transition-colors bg-transparent rounded-full shadow-lg top-4 right-4"
+                  onClick={() => setShowVideo(false)}
+                >
+                  ✕
+                </button>
+                <div className="w-full aspect-video">
+                  <iframe
+                    src={`https://www.youtube.com/embed/pg0iNuiIzfA?autoplay=1`}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; fullscreen picture-in-picture"
+                    allowFullScreen
+                    title="Career Opportunities Video"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
           )}
-        </div>
-      )}
+        </AnimatePresence>
+        {/* Search Results */}
+        <AnimatePresence>
+          {doneSearch && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="px-4 py-12 md:px-20"
+            >
+              <h2 className="mb-8 text-3xl font-bold">Search Results</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {Array.isArray(filterJobs) && filterJobs.length > 0 ? (
+                  filterJobs.map((job) => (
+                    <motion.div
+                      key={job?._id}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                    >
+                      <JobsCard job={job} />
+                    </motion.div>
+                  ))
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="py-12 text-center col-span-full"
+                  >
+                    <p className="text-lg text-gray-500">
+                      No jobs found. Try another search!
+                    </p>
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <StudentDemo />
+
+        <motion.div
+          variants={itemVariants}
+          className="px-4 py-20 text-center md:px-20"
+        >
+          <h2 className="text-4xl font-bold text-transparent md:text-6xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text">
+            Cub for now,<br />
+            <span className="text-black">Bear for life.</span>
+          </h2>
+        </motion.div>
+      </motion.div>
     </>
-  );
+  )
 }
