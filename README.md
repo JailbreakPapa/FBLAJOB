@@ -15,6 +15,7 @@ Vercel AI,
 joi validation
 mongoDB
 SWR hooks for fetching API 
+Framer
 
 ## Environment Variables
 

@@ -12,7 +12,7 @@ import useSWR from 'swr'
 import { get_job } from '@/Services/job'
 import { setJobData } from '@/Utils/JobSlice'
 import { InfinitySpin } from 'react-loader-spinner'
-
+import { Analytics } from "@vercel/analytics/react"
 
 
 
@@ -41,7 +41,7 @@ export default function Home() {
 
   return (
     <>
-
+      <Analytics/>
       <Head>
         <title>Bear Essentials</title>
         <meta name="description" content="Helping Students Find The Right Jobs." />

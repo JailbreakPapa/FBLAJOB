@@ -1,5 +1,6 @@
-import React, { useState , useEffect } from 'react'
-import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { register_me } from '@/Services/auth';
@@ -7,97 +8,167 @@ import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import NavBar from '@/components/NavBar';
 
+const formVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      delayChildren: 0.3,
+      staggerChildren: 0.2
+    }
+  }
+};
 
-export default function  Register (){
+const fieldVariants = {
+  hidden: { opacity: 0, y: -10 },
+  visible: { opacity: 1, y: 0 }
+};
+
+const errorVariants = {
+  hidden: { opacity: 0, height: 0 },
+  visible: { opacity: 1, height: 'auto' }
+};
+
+export default function Register() {
   const router = useRouter();
-  
+  const [formData, setFormData] = useState({ email: "", password: "", name: "" });
+  const [error, setError] = useState({ email: "", password: "", name: '' });
+  const [isLoading, setIsLoading] = useState(false);
+
   useEffect(() => {
     if (Cookies.get('token')) {
       router.push('/');
     }
-  },[router])
-
-
- 
-
-
-  
-  const [formData, setFormData] = useState({ email: "", password: "" });
-  const [error, setError] = useState({ email: "", password: "", name: '' });
+  }, [router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.email) {
-      setError({ ...error, email: "Email Field is Required" })
-      return;
-    }
-    if (!formData.password) {
-      setError({ ...error, password: "Password Field is required" })
-      return;
-    }
-    if (!formData.name) {
-      setError({ ...error, name: "Name Field is required" })
-      return;
-    }
+    setIsLoading(true);
+    setError({ email: "", password: "", name: '' });
 
-    const data = await register_me(formData);
-    if (data.success) {
-      toast.success(data.message);
-      setTimeout(() => {
-        router.push('/auth/login');
-      }, 2000);
-    }
-    else {
-      toast.error(data.message);
-    }
-  }
+    try {
+      if (!formData.name) throw new Error("Name field is required");
+      if (!formData.email) throw new Error("Email field is required");
+      if (!formData.password) throw new Error("Password field is required");
 
+      const data = await register_me(formData);
+      if (data.success) {
+        toast.success(data.message);
+        setTimeout(() => router.push('/auth/login'), 2000);
+      } else {
+        throw new Error(data.message);
+      }
+    } catch (err) {
+      toast.error(err.message);
+      setError(prev => ({
+        ...prev,
+        ...(err.message.includes('Name') && { name: err.message }),
+        ...(err.message.includes('Email') && { email: err.message }),
+        ...(err.message.includes('Password') && { password: err.message })
+      }));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
-    <>
-    <NavBar />
-    <div className='w-full h-screen bg-indigo-600 '>
-      <div className="flex flex-col text-center items-center justify-center px-6 py-8 mx-auto h-screen lg:py-0 shadow-xl">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-600 to-indigo-700">
+      <NavBar />
+      
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="flex items-center justify-center min-h-screen"
+      >
+        <motion.div
+          variants={formVariants}
+          initial="hidden"
+          animate="visible"
+          className="w-full max-w-md p-8 space-y-6 bg-white shadow-2xl rounded-xl"
+        >
+          <motion.h1
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="text-3xl font-bold text-center text-indigo-600"
+          >
+            Create Your Account
+          </motion.h1>
 
-        <div className="w-full bg-white rounded-lg shadow dark:border text-black md:mt-0 sm:max-w-md xl:p-0 ">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl ">
-              Register your account
-            </h1>
-            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6" action="#">
-              <div className='text-left'>
-                <label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-900 ">Your Name</label>
-                <input onChange={(e) => setFormData({ ...formData, name: e.target.value })} type="text" name="name" id="namw" className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5" placeholder="Name" required="" />
-                {
-                  error.name && <p className="text-sm text-red-500">{error.name}</p>
-                }
-              </div>
-              <div className='text-left'>
-                <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900 ">Your email</label>
-                <input onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" name="email" id="email" className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5" placeholder="name@company.com" required="" />
-                {
-                  error.email && <p className="text-sm text-red-500">{error.email}</p>
-                }
-              </div>
-              <div className='text-left'>
-                <label htmlFor="password" className="block mb-2 text-sm font-medium text-gray-900 ">Password</label>
-                <input onChange={(e) => setFormData({ ...formData, password: e.target.value })} type="password" name="password" id="password" placeholder="••••••••" className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5" required="" />
-                {
-                  error.password && <p className="text-sm text-red-500">{error.password}</p>
-                }
-              </div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {['name', 'email', 'password'].map((field, index) => (
+              <motion.div
+                key={field}
+                variants={fieldVariants}
+                className="space-y-2"
+              >
+                <label className="block text-sm font-medium text-gray-700">
+                  {field.charAt(0).toUpperCase() + field.slice(1)}
+                </label>
+                <input
+                  type={field === 'password' ? 'password' : 'text'}
+                  onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
+                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  placeholder={
+                    field === 'email' ? 'name@company.com' : 
+                    field === 'password' ? '••••••••' : 'Your name'
+                  }
+                />
+                <AnimatePresence>
+                  {error[field] && (
+                    <motion.p
+                      variants={errorVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="hidden"
+                      className="text-sm text-red-500"
+                    >
+                      {error[field]}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            ))}
 
-              <button type="submit" className="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center ">Sign Up</button>
-              <p className="text-sm font-light text-gray-500 ">
-                Already have an account  <Link href="/auth/login" className="font-medium text-indigo-600 hover:underline ">Sign In</Link>
-              </p>
-            </form>
-          </div>
-        </div>
-      </div>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              type="submit"
+              disabled={isLoading}
+              className="flex items-center justify-center w-full px-6 py-3 text-sm font-medium text-white transition-all bg-indigo-600 rounded-lg hover:bg-indigo-700"
+            >
+              {isLoading ? (
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 1 }}
+                  className="w-5 h-5 border-2 border-white rounded-full border-t-transparent"
+                />
+              ) : (
+                'Create Account'
+              )}
+            </motion.button>
 
-      <ToastContainer />
+            <p className="text-sm text-center text-gray-600">
+              Already have an account?{' '}
+              <Link href="/auth/login" className="font-semibold text-indigo-600 hover:underline">
+                Sign in
+              </Link>
+            </p>
+          </form>
+        </motion.div>
+      </motion.div>
+
+      <ToastContainer
+        position="top-center"
+        autoClose={3000}
+        hideProgressBar
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </div>
-    </>
-  )
+  );
 }
