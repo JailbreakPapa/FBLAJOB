@@ -44,7 +44,7 @@ export async function sendJobApplicationEmail(params, transporterConfig) {
           </div>
   
           <div style="margin-top: 30px; font-size: 0.9em; color: #718096;">
-            <p>This application was submitted via BearEssentials</p>
+            <p>This application was submitted via BearEssentials - Mikael K. Aboagye & Rhett Davidson</p>
           </div>
         </div>
       `
