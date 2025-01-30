@@ -134,7 +134,7 @@ export default function Intro() {
               />
               <div className="absolute inset-0 flex items-center justify-center transition-opacity opacity-0 hover:opacity-100">
                 <div className="p-4 rounded-full bg-black/50">
-                  <span className="text-white">▶ Play Video</span>
+                  <span className="text-white">🧸 Play Video</span>
                 </div>
               </div>
             </motion.div>

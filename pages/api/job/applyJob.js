@@ -6,6 +6,10 @@ import fs from 'fs';
 import path from 'path'
 import crypto from 'crypto';
 import validateToken from '@/middleware/tokenValidation';
+import { sendJobApplicationEmail } from './applyEmail';
+const nodemailer = require('nodemailer');
+const express = require('express');
+const router = express.Router();
 
 const schema = Joi.object({
     name: Joi.string().required(),
@@ -37,6 +41,14 @@ export default async (req, res) => {
 }
 
 
+// Nodemailer configuration
+const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS
+    }
+  });
 
 const applyToJob =  async (req, res) => {
     await ConnectDB();
@@ -88,10 +100,36 @@ const applyToJob =  async (req, res) => {
 
             const {name , email , about , job , user} = jobApplication;
 
-
+            const auser = jobApplication.user;
             const { error } = schema.validate({name , email , about , job , user});
             if (error) return res.status(401).json({ success: false, message: error.details[0].message.replace(/['"]+/g, '') });
-
+             {/* Creator email will have to be fixed due to end-resolve issues....*/}
+            (async () => {
+                try {
+                  const result = await sendJobApplicationEmail(
+                    {
+                        applicantName: jobApplication.name,
+                      applicationMessage: "I'm excited to apply...",
+                      jobTitle: jobApplication.job,
+                      jobCompany: "Your Company",
+                      jobCreatorEmail: "mike.amanfo12@gmail.com",
+                      applicantEmail: jobApplication.email,
+                    },
+                    {
+                      host: 'smtp.mailgun.org',
+                      port: 587,
+                      auth: {
+                        user: 'bears@sandbox66a28f34ac534753b07b26a57847c522.mailgun.org',
+                        pass: 'd39895803136385ffecf58d267447d28-d8df908e-d6cad48e'
+                      }
+                    }
+                  );
+              
+                  console.log('Email sent:', result);
+                } catch (error) {
+                  console.error('Error sending email:', error.message);
+                }
+              })();
             const newJobApplication = AppliedJob.create(jobApplication);
             return res.status(200).json({ success: true, message: 'Job application submitted successfully !' });
 
@@ -100,7 +138,7 @@ const applyToJob =  async (req, res) => {
     } catch (error) {
 
         console.log('error in apply job (server) => ', error);
-        return res.status(500).json({ success: false, message: 'something went wrong please retry login !' });
+        return res.status(500).json({ success: false, message: 'Something Went Wrong, Possibly, we failed to email the author, but the job was posted.' });
     }
 
 
