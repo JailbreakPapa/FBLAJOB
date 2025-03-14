@@ -8,7 +8,7 @@ Copyright (C) 2025-present Mikael K. Aboagye. All Rights Reserved.
 
 Next JS , 
 Tailwind css ,
-Redux toolkit (for state management),
+ (for state management),
 MongoDB, 
 Llama 3.1,
 Vercel AI,
